@@ -1,0 +1,56 @@
+{
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "LandingDark.dc.html": {
+      "expand": "fill",
+      "h": 6763,
+      "is_interactive": true,
+      "title": "Full Landing Page (Dark)",
+      "w": 1440,
+      "x": 3120,
+      "y": 0
+    },
+    "Piece-hqae.dc.html": {
+      "frameless": true,
+      "h": 290,
+      "title": "Footer",
+      "w": 1440,
+      "x": 3120,
+      "y": 9449
+    },
+    "Piece-jlb2.dc.html": {
+      "frameless": true,
+      "h": 1420,
+      "title": "FAQs",
+      "w": 1440,
+      "x": 3120,
+      "y": 6709,
+      "is_interactive": true
+    },
+    "Piece-knlz.dc.html": {
+      "frameless": true,
+      "h": 1320,
+      "title": "Book a Call",
+      "w": 1440,
+      "x": 3120,
+      "y": 8129,
+      "is_interactive": true
+    }
+  },
+  "createdOnFiles": {
+    "at": "2026-10-22T13:10:00Z",
+    "v": 1
+  },
+  "designSystems": [],
+  "launch": {},
+  "notes": {},
+  "order": [
+    "LandingDark.dc.html",
+    "Piece-jlb2.dc.html",
+    "Piece-knlz.dc.html",
+    "Piece-hqae.dc.html"
+  ],
+  "pages": [],
+  "title": "Aixila Landing Page"
+}

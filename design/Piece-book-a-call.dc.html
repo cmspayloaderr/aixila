@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Aixila Booking</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+html, body { margin: 0; height: 100%; }
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=Instrument+Serif:ital@0;1&amp;display=swap">
+<style>
+body{margin:0;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:inherit}
+.tag{display:inline-flex;align-items:center;min-height:36px;padding:0 16px;border-radius:999px;box-sizing:border-box;border:1px solid color-mix(in srgb,var(--accent) 38%,transparent);background:color-mix(in srgb,var(--accent) 7%,transparent);color:color-mix(in srgb,var(--accent) 55%,#ffffff);font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase}
+.h2{margin:24px 0 0;font-family:'Inter Tight','Inter',system-ui,sans-serif;font-weight:600;font-size:clamp(32px,4.4vw,62px);line-height:1.06;letter-spacing:-.04em;color:#fff;text-wrap:balance}
+.h2 em{font-family:'Instrument Serif',Georgia,'Times New Roman',serif;font-style:italic;font-weight:400;font-size:1.12em;line-height:1;letter-spacing:-.015em;color:var(--accent);padding-right:.04em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:999px;font-weight:600;letter-spacing:-.005em;text-decoration:none;box-sizing:border-box;border:0;cursor:pointer;font-family:inherit;background:var(--btn);color:#fff;box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 10px 28px color-mix(in srgb,var(--btn) 36%,transparent),0 2px 6px color-mix(in srgb,var(--btn) 28%,transparent);transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s ease,filter .25s ease}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.06)}
+.btn:active{transform:translateY(0)}
+.btn-lg{min-height:56px;padding:0 28px;font-size:16px}
+.btn-sm{min-height:44px;padding:0 22px;font-size:14.5px}
+.ghost{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#fff;font:600 15px 'Inter',sans-serif;cursor:pointer;text-decoration:none;box-sizing:border-box;transition:transform .25s ease,background .25s ease,border-color .25s ease}
+.ghost:hover{transform:translateY(-2px);background:#1A2238;border-color:var(--accent)}
+.btn:focus-visible,.ghost:focus-visible,.q:focus-visible,.day:focus-visible,.chip:focus-visible,.foot-link:focus-visible,.fld:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.day:not([disabled]):hover{background:color-mix(in srgb,var(--accent) 28%,#111729)!important;border-color:color-mix(in srgb,var(--accent) 60%,transparent)!important}
+.chip:hover{border-color:color-mix(in srgb,var(--accent) 60%,transparent)!important}
+.fld::placeholder{color:#64748B}
+.fld:focus{border-color:var(--accent)!important}
+.navb{width:40px;height:40px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s ease}
+.navb:hover:not([disabled]){background:rgba(255,255,255,.12)}
+.navb[disabled]{opacity:.35;cursor:default}
+@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<section id="calendar" style="--accent: {{accent}}; --btn: {{btn}}; position: relative; overflow: hidden; box-sizing: border-box; width: 100%; background: #0B0F19; color: #FFFFFF; font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif; display: flex; flex-direction: column; align-items: center; padding: 120px 24px 128px;">
+<div aria-hidden="true" style="position: absolute; left: 50%; bottom: -260px; width: 1200px; height: 520px; max-width: 150vw; transform: translateX(-50%); pointer-events: none; background: radial-gradient(closest-side, color-mix(in srgb, var(--accent) 12%, transparent), transparent); filter: blur(30px);"></div>
+<div style="position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; max-width: 940px; text-align: center;">
+<span class="tag">Book Your Call</span>
+<h2 class="h2">Check local availability <em>below</em>.</h2>
+<p style="margin: 22px 0 0; max-width: 620px; font-size: clamp(16px, 1.3vw, 19px); line-height: 1.6; color: #CBD5E1; text-wrap: pretty;">Pick a day that works. You will choose your exact time on our Calendly, with Zaid or Baseer, on Google Meet.</p>
+</div>
+
+<div style="position: relative; z-index: 1; width: 100%; max-width: 980px; margin-top: 56px; box-sizing: border-box; border-radius: 28px; background: #111729; border: 1px solid color-mix(in srgb, var(--accent) 30%, rgba(255,255,255,.13)); box-shadow: 0 1px 2px rgba(0,0,0,.45), 0 40px 90px rgba(0,0,0,.55), 0 20px 80px color-mix(in srgb, var(--accent) 18%, transparent); overflow: hidden;">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 22px 28px; border-bottom: 1px solid rgba(255,255,255,.1);">
+<div style="display: flex; flex-direction: column; gap: 4px;">
+<span style="font-family: 'Inter Tight', 'Inter', sans-serif; font-size: 20px; font-weight: 600; letter-spacing: -0.02em; color: #fff;">Free Strategy Call</span>
+<span style="font-size: 14px; color: #CBD5E1;">30 minutes · Google Meet · UK time</span>
+</div>
+<span style="display: inline-flex; align-items: center; min-height: 30px; padding: 0 14px; border-radius: 999px; background: color-mix(in srgb, var(--accent) 22%, transparent); border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); color: #E4D6FF; font-size: 12px; font-weight: 600;">Free</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 32px; padding: 28px;">
+<div>
+<div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px;">
+<span style="font-family: 'Inter Tight', 'Inter', sans-serif; font-size: 18px; font-weight: 600; letter-spacing: -0.02em;">{{monthLabel}}</span>
+<div style="display: flex; gap: 8px;">
+<button type="button" class="navb" aria-label="Previous month" disabled="{{prevOff}}" onClick="{{prev}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="stroke: #fff; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round;"><path d="M15 5l-7 7 7 7"></path></svg></button>
+<button type="button" class="navb" aria-label="Next month" onClick="{{next}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="stroke: #fff; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round;"><path d="M9 5l7 7-7 7"></path></svg></button>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px;">
+<div style="text-align: center; font-size: 12px; font-weight: 600; letter-spacing: .08em; color: #94A3B8; padding-bottom: 6px;">MON</div><div style="text-align: center; font-size: 12px; font-weight: 600; letter-spacing: .08em; color: #94A3B8; padding-bottom: 6px;">TUE</div><div style="text-align: center; font-size: 12px; font-weight: 600; letter-spacing: .08em; color: #94A3B8; padding-bottom: 6px;">WED</div><div style="text-align: center; font-size: 12px; font-weight: 600; letter-spacing: .08em; color: #94A3B8; padding-bottom: 6px;">THU</div><div style="text-align: center; font-size: 12px; font-weight: 600; letter-spacing: .08em; color: #94A3B8; padding-bottom: 6px;">FRI</div><div style="text-align: center; font-size: 12px; font-weight: 600; letter-spacing: .08em; color: #94A3B8; padding-bottom: 6px;">SAT</div><div style="text-align: center; font-size: 12px; font-weight: 600; letter-spacing: .08em; color: #94A3B8; padding-bottom: 6px;">SUN</div>
+<sc-for list="{{cells}}" as="c" hint-placeholder-count="35">
+<button type="button" class="day" disabled="{{c.disabled}}" onClick="{{c.pick}}" aria-label="{{c.aria}}" aria-pressed="{{c.on}}" style="height: 46px; box-sizing: border-box; border-radius: 12px; border: 1px solid {{c.bd}}; background: {{c.bg}}; color: {{c.fg}}; font: 600 15px 'Inter', sans-serif; cursor: {{c.cursor}}; visibility: {{c.vis}}; transition: background .2s ease, border-color .2s ease;">{{c.label}}</button>
+</sc-for>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; justify-content: center; gap: 18px; box-sizing: border-box; padding: 28px; border-radius: 22px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.1);">
+<div>
+<div style="font-size: 12px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: color-mix(in srgb, var(--accent) 55%, #fff);">{{selHeading}}</div>
+<div style="margin-top: 8px; font-family: 'Inter Tight', 'Inter', sans-serif; font-size: 26px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.2;">{{selLabel}}</div>
+<p style="margin: 10px 0 0; font-size: 15.5px; line-height: 1.55; color: #CBD5E1;">{{selHelp}}</p>
+</div>
+<a class="btn btn-lg" href="{{calLink}}" target="_blank" rel="noopener" style="width: 100%;">{{ctaLabel}}</a>
+<div style="font-size: 13.5px; color: #94A3B8; line-height: 1.5;">Times are shown on Calendly in your local timezone. Zaid or Baseer will host your call.</div>
+</div>
+</div>
+</div>
+
+<div style="position: relative; z-index: 1; width: 100%; max-width: 980px; margin-top: 28px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); gap: 20px; align-items: stretch;">
+<div style="display: flex; align-items: flex-start; gap: 14px; box-sizing: border-box; padding: 24px 26px; border-radius: 22px; background: #111729; border: 1px solid rgba(255,255,255,.13);">
+<span aria-hidden="true" style="flex: none; width: 40px; height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center; background: color-mix(in srgb, var(--accent) 22%, #111729); border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="stroke: var(--accent); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;"><path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg></span>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #CBD5E1; text-wrap: pretty;"><strong style="font-weight: 600; color: #fff;">We strictly partner with ONE clinic per local area to avoid competing against ourselves.</strong> Lock in your call to see if your territory is still open.</p>
+</div>
+<div style="display: flex; flex-direction: column; justify-content: space-between; gap: 14px; box-sizing: border-box; padding: 24px 26px; border-radius: 22px; background: linear-gradient(165deg, color-mix(in srgb, var(--accent) 28%, #111729) 0%, #111729 70%); border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);">
+<div>
+<div style="font-family: 'Inter Tight', 'Inter', sans-serif; font-weight: 600; font-size: 20px; letter-spacing: -0.02em;">Not ready to book? Claim your free audit.</div>
+<p style="margin: 8px 0 0; font-size: 15px; line-height: 1.55; color: #CBD5E1;">Get a personalised audit of your landing page and 3 ad angles tested for your treatments.</p>
+</div>
+<div><button type="button" class="ghost" onClick="{{openModal}}">Claim my free audit</button></div>
+</div>
+</div>
+
+<sc-if value="{{modalOpen}}" hint-placeholder-val="{{ false }}">
+<div style="position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; padding: 20px; box-sizing: border-box; background: rgba(5,8,15,.78); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); animation: fade .25s ease both;" onClick="{{closeModal}}">
+<div role="dialog" aria-modal="true" aria-label="Claim your free audit" onClick="{{stop}}" style="position: relative; width: 100%; max-width: 640px; max-height: 100%; overflow-y: auto; box-sizing: border-box; padding: 36px 36px 32px; border-radius: 28px; background: #111729; border: 1px solid color-mix(in srgb, var(--accent) 40%, rgba(255,255,255,.13)); box-shadow: 0 40px 100px rgba(0,0,0,.65), 0 0 80px color-mix(in srgb, var(--accent) 22%, transparent); animation: pop .35s cubic-bezier(.2,.7,.2,1) both;">
+<button type="button" aria-label="Close" onClick="{{closeModal}}" style="position: absolute; top: 16px; right: 16px; width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.06); cursor: pointer; display: flex; align-items: center; justify-content: center;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" style="stroke: #fff; stroke-width: 2.6; stroke-linecap: round;"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+
+<sc-if value="{{notSent}}" hint-placeholder-val="{{ true }}">
+<span class="tag">Free for UK aesthetic clinics</span>
+<h3 style="margin: 18px 0 0; font-family: 'Inter Tight', 'Inter', sans-serif; font-weight: 600; font-size: clamp(26px, 3.4vw, 34px); line-height: 1.12; letter-spacing: -0.035em; color: #fff; text-wrap: balance;">Claim your personalised audit and <em style="font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-weight: 400; font-size: 1.1em; color: var(--accent);">3 tested ad angles</em>.</h3>
+<ul style="list-style: none; margin: 18px 0 0; padding: 0; display: flex; flex-direction: column; gap: 10px;"><li style="display: flex; align-items: flex-start; gap: 12px; font-size: 16px; line-height: 1.5; color: #E2E8F0;"><span aria-hidden="true" style="flex: none; width: 24px; height: 24px; margin-top: 1px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--accent);"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="stroke: #fff; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round;"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span>A personalised audit of your current landing page</span></li><li style="display: flex; align-items: flex-start; gap: 12px; font-size: 16px; line-height: 1.5; color: #E2E8F0;"><span aria-hidden="true" style="flex: none; width: 24px; height: 24px; margin-top: 1px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--accent);"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="stroke: #fff; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round;"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span>3 ad angles, tested for your specific treatments</span></li></ul>
+<div style="margin-top: 24px; display: flex; flex-direction: column; gap: 16px;">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: #CBD5E1; letter-spacing: .01em;">Work email
+<input class="fld" type="email" placeholder="you@yourclinic.co.uk" value="{{email}}" onInput="{{onEmail}}" autocomplete="off" style="min-height: 48px; box-sizing: border-box; padding: 0 16px; border-radius: 14px; border: 1px solid rgba(255,255,255,.16); background: #0B0F19; color: #fff; font: 400 16px 'Inter', sans-serif;"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: #CBD5E1; letter-spacing: .01em;">Clinic name
+<input class="fld" type="text" placeholder="e.g. Harley Street Aesthetics" value="{{clinic}}" onInput="{{onClinic}}" autocomplete="off" style="min-height: 48px; box-sizing: border-box; padding: 0 16px; border-radius: 14px; border: 1px solid rgba(255,255,255,.16); background: #0B0F19; color: #fff; font: 400 16px 'Inter', sans-serif;"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: #CBD5E1; letter-spacing: .01em;">Landing page or website
+<input class="fld" type="text" placeholder="yourclinic.co.uk" value="{{site}}" onInput="{{onSite}}" autocomplete="off" style="min-height: 48px; box-sizing: border-box; padding: 0 16px; border-radius: 14px; border: 1px solid rgba(255,255,255,.16); background: #0B0F19; color: #fff; font: 400 16px 'Inter', sans-serif;"></label>
+<div>
+<div style="font-size: 13px; font-weight: 600; color: #CBD5E1; margin-bottom: 8px;">Which treatments do you most want to fill?</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px;"><button type="button" class="chip" onClick="{{t0.pick}}" aria-pressed="{{t0.on}}" style="min-height: 40px; padding: 0 16px; border-radius: 999px; box-sizing: border-box; font: 500 14px 'Inter', sans-serif; cursor: pointer; border: 1px solid {{t0.bd}}; background: {{t0.bg}}; color: #fff; transition: background .2s ease, border-color .2s ease;">{{t0.label}}</button><button type="button" class="chip" onClick="{{t1.pick}}" aria-pressed="{{t1.on}}" style="min-height: 40px; padding: 0 16px; border-radius: 999px; box-sizing: border-box; font: 500 14px 'Inter', sans-serif; cursor: pointer; border: 1px solid {{t1.bd}}; background: {{t1.bg}}; color: #fff; transition: background .2s ease, border-color .2s ease;">{{t1.label}}</button><button type="button" class="chip" onClick="{{t2.pick}}" aria-pressed="{{t2.on}}" style="min-height: 40px; padding: 0 16px; border-radius: 999px; box-sizing: border-box; font: 500 14px 'Inter', sans-serif; cursor: pointer; border: 1px solid {{t2.bd}}; background: {{t2.bg}}; color: #fff; transition: background .2s ease, border-color .2s ease;">{{t2.label}}</button><button type="button" class="chip" onClick="{{t3.pick}}" aria-pressed="{{t3.on}}" style="min-height: 40px; padding: 0 16px; border-radius: 999px; box-sizing: border-box; font: 500 14px 'Inter', sans-serif; cursor: pointer; border: 1px solid {{t3.bd}}; background: {{t3.bg}}; color: #fff; transition: background .2s ease, border-color .2s ease;">{{t3.label}}</button><button type="button" class="chip" onClick="{{t4.pick}}" aria-pressed="{{t4.on}}" style="min-height: 40px; padding: 0 16px; border-radius: 999px; box-sizing: border-box; font: 500 14px 'Inter', sans-serif; cursor: pointer; border: 1px solid {{t4.bd}}; background: {{t4.bg}}; color: #fff; transition: background .2s ease, border-color .2s ease;">{{t4.label}}</button><button type="button" class="chip" onClick="{{t5.pick}}" aria-pressed="{{t5.on}}" style="min-height: 40px; padding: 0 16px; border-radius: 999px; box-sizing: border-box; font: 500 14px 'Inter', sans-serif; cursor: pointer; border: 1px solid {{t5.bd}}; background: {{t5.bg}}; color: #fff; transition: background .2s ease, border-color .2s ease;">{{t5.label}}</button></div>
+</div>
+<div>
+<div style="font-size: 13px; font-weight: 600; color: #CBD5E1; margin-bottom: 8px;">New consultations you could handle per month?</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px;"><button type="button" class="chip" onClick="{{g0.pick}}" aria-pressed="{{g0.on}}" style="min-height: 40px; padding: 0 16px; border-radius: 999px; box-sizing: border-box; font: 500 14px 'Inter', sans-serif; cursor: pointer; border: 1px solid {{g0.bd}}; background: {{g0.bg}}; color: #fff; transition: background .2s ease, border-color .2s ease;">{{g0.label}}</button><button type="button" class="chip" onClick="{{g1.pick}}" aria-pressed="{{g1.on}}" style="min-height: 40px; padding: 0 16px; border-radius: 999px; box-sizing: border-box; font: 500 14px 'Inter', sans-serif; cursor: pointer; border: 1px solid {{g1.bd}}; background: {{g1.bg}}; color: #fff; transition: background .2s ease, border-color .2s ease;">{{g1.label}}</button><button type="button" class="chip" onClick="{{g2.pick}}" aria-pressed="{{g2.on}}" style="min-height: 40px; padding: 0 16px; border-radius: 999px; box-sizing: border-box; font: 500 14px 'Inter', sans-serif; cursor: pointer; border: 1px solid {{g2.bd}}; background: {{g2.bg}}; color: #fff; transition: background .2s ease, border-color .2s ease;">{{g2.label}}</button></div>
+</div>
+</div>
+<sc-if value="{{showErr}}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin: 14px 0 0; font-size: 14px; color: #FDA4AF;">{{errMsg}}</p></sc-if>
+<button type="button" class="btn btn-lg" onClick="{{submit}}" style="width: 100%; margin-top: 22px;">Send me my free audit</button>
+<p style="margin: 14px 0 0; text-align: center; font-size: 13px; color: #94A3B8;">No spam. We only use your details to prepare your audit.</p>
+</sc-if>
+
+<sc-if value="{{sent}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px; padding: 18px 0 6px;">
+<span aria-hidden="true" style="width: 64px; height: 64px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--accent); box-shadow: 0 10px 30px color-mix(in srgb, var(--accent) 50%, transparent);"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" style="stroke: #fff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round;"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
+<h3 style="margin: 0; font-family: 'Inter Tight', 'Inter', sans-serif; font-weight: 600; font-size: 30px; letter-spacing: -0.035em;">You're on the list.</h3>
+<p style="margin: 0; max-width: 460px; font-size: 16.5px; line-height: 1.6; color: #CBD5E1;">We'll send your landing page audit and 3 ad angles to <strong style="color:#fff;font-weight:600;">{{email}}</strong>. Want to go through it live?</p>
+<a class="btn btn-lg" href="{{calLinkBase}}" target="_blank" rel="noopener">Book your free strategy call</a>
+<button type="button" class="ghost" onClick="{{closeModal}}">Close</button>
+</div>
+</sc-if>
+</div>
+</div>
+</sc-if>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;accent&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#9358F7&quot;,&quot;options&quot;:[&quot;#9358F7&quot;,&quot;#7C3AED&quot;,&quot;#6366F1&quot;,&quot;#C084FC&quot;],&quot;section&quot;:&quot;Colour&quot;},&quot;btn&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#8B4BF5&quot;,&quot;options&quot;:[&quot;#8B4BF5&quot;,&quot;#7C3AED&quot;,&quot;#6D3FE0&quot;,&quot;#0B0F19&quot;],&quot;section&quot;:&quot;Colour&quot;}}">
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+const now = new Date();
+this.state = {
+y: now.getFullYear(), m: now.getMonth(), sel: null,
+modalOpen: false, sent: false, err: '', dismissed: false,
+email: '', clinic: '', site: '', treatments: [], goal: -1
+};
+this.CAL = 'https://calendly.com/zaid-aixila/30min';
+this.ENDPOINT = ''; // paste a form-handler URL (Formspree, Zapier, HighLevel webhook) to receive audit requests
+}
+componentDidMount() {
+this._t = setTimeout(() => {
+if (!this.state.dismissed && !this.state.sent) this.setState({ modalOpen: true });
+}, 20000);
+}
+componentWillUnmount() { clearTimeout(this._t); }
+pad(n) { return String(n).padStart(2, '0'); }
+ymd(y, m, d) { return y + '-' + this.pad(m + 1) + '-' + this.pad(d); }
+submit() {
+const s = this.state;
+const ok = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(s.email.trim());
+if (!ok) { this.setState({ err: 'Please enter a valid email address.' }); return; }
+const treatments = ['Anti-wrinkle','Dermal filler','Skin rejuvenation','Laser / HIFU / RF','Body contouring','Thread lifts'];
+const goals = ['5 to 10','10 to 20','20+'];
+const payload = { email: s.email.trim(), clinic: s.clinic.trim(), website: s.site.trim(), treatments: s.treatments.map((i) => treatments[i]), consultationsPerMonth: s.goal >= 0 ? goals[s.goal] : '' };
+if (this.ENDPOINT) {
+try { fetch(this.ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) }); } catch (e) {}
+}
+this.setState({ sent: true, err: '' });
+}
+renderVals() {
+const s = this.state;
+const now = new Date();
+const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+const first = new Date(s.y, s.m, 1);
+const lead = (first.getDay() + 6) % 7;
+const dim = new Date(s.y, s.m + 1, 0).getDate();
+const cells = [];
+for (let i = 0; i < lead; i++) cells.push({ label: '', disabled: true, vis: 'hidden', bg: 'transparent', bd: 'transparent', fg: '#fff', cursor: 'default', on: 'false', aria: '', pick: () => {} });
+for (let d = 1; d <= dim; d++) {
+const dt = new Date(s.y, s.m, d);
+const dow = dt.getDay();
+const past = dt <= today;
+const off = past || dow === 0 || dow === 6;
+const key = this.ymd(s.y, s.m, d);
+const on = s.sel === key;
+const isToday = dt.getTime() === today.getTime();
+cells.push({
+label: String(d), disabled: off, vis: 'visible',
+bg: on ? 'var(--btn)' : off ? 'transparent' : 'color-mix(in srgb, var(--accent) 14%, #111729)',
+bd: on ? 'var(--btn)' : isToday ? 'rgba(255,255,255,.4)' : off ? 'rgba(255,255,255,.05)' : 'color-mix(in srgb, var(--accent) 30%, transparent)',
+fg: off ? '#475569' : '#fff', cursor: off ? 'default' : 'pointer', on: on ? 'true' : 'false',
+aria: dt.toDateString(), pick: () => this.setState({ sel: key })
+});
+}
+const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+let selLabel = 'Choose a day', selHeading = 'Step 1', selHelp = 'Pick any weekday on the calendar, then continue to Calendly to choose your time.', ctaLabel = 'Open the full calendar', calLink = this.CAL;
+const qs = '?hide_gdpr_banner=1&background_color=0b0f19&text_color=ffffff&primary_color=8b4bf5';
+if (s.sel) {
+const [yy, mm, dd] = s.sel.split('-').map(Number);
+const dt = new Date(yy, mm - 1, dd);
+selLabel = days[dt.getDay()] + ' ' + dd + ' ' + months[mm - 1];
+selHeading = 'Your day';
+selHelp = 'Nice. Continue to Calendly to pick a time on this day.';
+ctaLabel = 'Choose a time on ' + days[dt.getDay()].slice(0, 3) + ' ' + dd;
+calLink = this.CAL + qs + '&month=' + yy + '-' + this.pad(mm) + '&date=' + s.sel;
+} else { calLink = this.CAL + qs; }
+const tl = ['Anti-wrinkle','Dermal filler','Skin rejuvenation','Laser / HIFU / RF','Body contouring','Thread lifts'];
+const gl = ['5 to 10','10 to 20','20+'];
+const out = {
+accent: this.props.accent ?? '#9358F7', btn: this.props.btn ?? '#8B4BF5',
+monthLabel: months[s.m] + ' ' + s.y,
+prevOff: (s.y === now.getFullYear() && s.m === now.getMonth()) ? true : false,
+prev: () => this.setState((st) => (st.y === now.getFullYear() && st.m === now.getMonth()) ? null : (st.m === 0 ? { y: st.y - 1, m: 11 } : { m: st.m - 1 })),
+next: () => this.setState((st) => st.m === 11 ? { y: st.y + 1, m: 0 } : { m: st.m + 1 }),
+cells, selLabel, selHeading, selHelp, ctaLabel, calLink, calLinkBase: this.CAL,
+modalOpen: s.modalOpen, notSent: !s.sent, sent: s.sent,
+openModal: () => this.setState({ modalOpen: true }),
+closeModal: () => this.setState({ modalOpen: false, dismissed: true }),
+stop: (e) => { if (e && e.stopPropagation) e.stopPropagation(); },
+email: s.email, clinic: s.clinic, site: s.site,
+onEmail: (e) => this.setState({ email: e.target.value, err: '' }),
+onClinic: (e) => this.setState({ clinic: e.target.value }),
+onSite: (e) => this.setState({ site: e.target.value }),
+showErr: !!s.err, errMsg: s.err,
+submit: () => this.submit()
+};
+tl.forEach((label, i) => {
+const on = s.treatments.includes(i);
+out['t' + i] = { label, on: on ? 'true' : 'false', bg: on ? 'color-mix(in srgb, var(--accent) 30%, #111729)' : 'rgba(255,255,255,.05)', bd: on ? 'var(--accent)' : 'rgba(255,255,255,.16)',
+pick: () => this.setState((st) => ({ treatments: st.treatments.includes(i) ? st.treatments.filter((x) => x !== i) : st.treatments.concat(i) })) };
+});
+gl.forEach((label, i) => {
+const on = s.goal === i;
+out['g' + i] = { label, on: on ? 'true' : 'false', bg: on ? 'color-mix(in srgb, var(--accent) 30%, #111729)' : 'rgba(255,255,255,.05)', bd: on ? 'var(--accent)' : 'rgba(255,255,255,.16)', pick: () => this.setState({ goal: i }) };
+});
+return out;
+}
+}
+</script>
+</body>
+</html>
